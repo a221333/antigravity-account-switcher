@@ -53,7 +53,7 @@ try {
   $resolvedSource = [IO.Path]::GetFullPath($SourceRoot)
   if ($resolvedTarget -ine $resolvedSource) {
     New-Item -ItemType Directory -Force -Path $resolvedTarget | Out-Null
-    foreach ($file in @('plugin.json', 'mcp_config.json', 'README.md', 'README.zh-CN.md', 'LICENSE', 'install.ps1', 'uninstall.ps1')) {
+    foreach ($file in @('plugin.json', 'mcp_config.json', 'README.md', 'README.en.md', 'LICENSE', 'install.ps1', 'uninstall.ps1')) {
       $src = Join-Path $resolvedSource $file
       if (Test-Path -LiteralPath $src) {
         Copy-Item -LiteralPath $src -Destination (Join-Path $resolvedTarget $file) -Force
