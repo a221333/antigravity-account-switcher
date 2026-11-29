@@ -1,0 +1,14 @@
+# Dependencies & caches
+node_modules/
+server/node_modules/
+
+# Downloaded third-party binaries (fetched by install.ps1)
+bin/
+scripts/bin/
+
+# Runtime logs, backups & local state
+*.log
+*.bin
+last_args.txt
+.DS_Store
+Thumbs.db

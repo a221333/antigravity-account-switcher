@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Antigravity Account Switcher</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--color-background-primary, #ffffff);
+      color: var(--color-text-primary, #1f2328);
+      font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge-active {
+      background: var(--color-background-success, rgba(22, 163, 74, 0.14));
+      color: var(--color-text-success, #15803d);
+      border: 1px solid var(--color-border-success, rgba(22, 163, 74, 0.3));
+    }
+    .badge-muted {
+      background: var(--color-background-secondary, #f3f4f6);
+      color: var(--color-text-secondary, #6b7280);
+      border: 1px solid var(--color-border-primary, #e5e7eb);
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta-pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--color-background-secondary, #f6f8fa);
+      color: var(--color-text-secondary, #57606a);
+      border: 1px solid var(--color-border-primary, #d0d7de);
+    }
+    .pill-ok {
+      background: var(--color-background-info, rgba(37, 99, 235, 0.1));
+      color: var(--color-text-info, #1d4ed8);
+      border-color: var(--color-border-info, rgba(37, 99, 235, 0.28));
+    }
+    .pill-warn {
+      background: var(--color-background-warning, rgba(217, 119, 6, 0.12));
+      color: var(--color-text-warning, #b45309);
+      border-color: var(--color-border-warning, rgba(217, 119, 6, 0.3));
+    }
+    .banner {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      border: 1px solid transparent;
+    }
+    .banner-info {
+      background: var(--color-background-info, rgba(37, 99, 235, 0.1));
+      color: var(--color-text-info, #1d4ed8);
+      border-color: var(--color-border-info, rgba(37, 99, 235, 0.25));
+    }
+    .banner-success {
+      background: var(--color-background-success, rgba(22, 163, 74, 0.12));
+      color: var(--color-text-success, #15803d);
+      border-color: var(--color-border-success, rgba(22, 163, 74, 0.3));
+    }
+    .banner-error {
+      background: var(--color-background-danger, rgba(220, 38, 38, 0.1));
+      color: var(--color-text-danger, #b91c1c);
+      border-color: var(--color-border-danger, rgba(220, 38, 38, 0.3));
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .account-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--color-background-secondary, #f8fafc);
+      border: 1px solid var(--color-border-primary, #e2e8f0);
+      transition: border-color 0.15s ease;
+    }
+    .account-card.is-active {
+      border-color: var(--color-border-success, #16a34a);
+    }
+    .account-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .account-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-on { background: #16a34a; }
+    .dot-off { background: var(--color-text-tertiary, #9ca3af); }
+    .account-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .account-id {
+      font-size: 11.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--color-background-tertiary, rgba(127,127,127,0.12));
+      color: var(--color-text-secondary, #57606a);
+    }
+    .account-sub {
+      font-size: 11.5px;
+      color: var(--color-text-secondary, #6b7280);
+    }
+    .btn {
+      appearance: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--color-border-primary, #d0d7de);
+      background: var(--color-background-primary, #ffffff);
+      color: var(--color-text-primary, #1f2328);
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.88; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-current {
+      background: var(--color-background-tertiary, rgba(127,127,127,0.1));
+      color: var(--color-text-secondary, #6b7280);
+      border-color: transparent;
+    }
+    .btn-lang {
+      padding: 6px 9px;
+      font-size: 11.5px;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--color-text-secondary, #6b7280);
+      margin: 0;
+    }
+    details {
+      border: 1px solid var(--color-border-primary, #e2e8f0);
+      border-radius: 9px;
+      background: var(--color-background-secondary, #f8fafc);
+      padding: 10px 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--color-text-primary, #1f2328);
+      user-select: none;
+    }
+    .form-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 440px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--color-border-primary, #d0d7de);
+      background: var(--color-background-primary, #ffffff);
+      color: var(--color-text-primary, #1f2328);
+      font-size: 12.5px;
+    }
+    pre.logs {
+      margin: 8px 0 0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--color-background-primary, #ffffff);
+      border: 1px solid var(--color-border-primary, #e2e8f0);
+      font-size: 11px;
+      color: var(--color-text-secondary, #57606a);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .empty-state {
+      padding: 18px;
+      text-align: center;
+      color: var(--color-text-secondary, #6b7280);
+      border: 1px dashed var(--color-border-primary, #d0d7de);
+      border-radius: 9px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="header-left">
+        <h1 id="title-heading">Antigravity Account Switcher</h1>
+        <span id="active-badge" class="badge badge-muted">Loading…</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang" type="button" class="btn btn-lang" title="Switch language / 切换语言">中</button>
+        <button id="btn-backup" type="button" class="btn">Backup</button>
+        <button id="btn-refresh" type="button" class="btn">Refresh</button>
+      </div>
+    </div>
+
+    <div class="meta-row">
+      <span id="proxy-pill" class="meta-pill">Detecting proxy…</span>
+      <span id="backup-pill" class="meta-pill">Encrypted backups: -</span>
+    </div>
+
+    <div id="status-banner" class="banner" hidden></div>
+
+    <div id="profile-list" class="list">
+      <div class="empty-state">Loading local account profiles…</div>
+    </div>
+
+    <p id="note-main" class="note">
+      Clicking "Switch &amp; Restart" writes Windows credentials via aisw and restarts Antigravity (~2–4s) while preserving your proxy flags. Active conversations will be interrupted.
+    </p>
+
+    <details>
+      <summary id="summary-add">Add a new account (sign in first, then save)</summary>
+      <p id="note-add" class="note" style="margin-top:8px;">Sign out and log in to your new Google account in Antigravity, then enter an ASCII profile ID (e.g. <code>work2</code>) and display label below.</p>
+      <form id="save-form" class="form-grid">
+        <input id="input-id" type="text" placeholder="Profile ID, e.g. work2" required />
+        <input id="input-label" type="text" placeholder="Display label, e.g. Work Alt" required />
+        <button id="btn-save" type="submit" class="btn btn-primary">Save Current</button>
+      </form>
+    </details>
+
+    <details>
+      <summary id="summary-logs">Recent switch &amp; restart logs</summary>
+      <pre id="logs-box" class="logs">Loading…</pre>
+    </details>
+  </div>
+
+  <!--INLINE_BUNDLE-->
+</body>
+</html>

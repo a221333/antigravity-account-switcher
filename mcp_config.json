@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "account-switcher-host": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "ACCOUNT_SWITCHER_PLUGIN_ROOT": "${PLUGIN_ROOT}"
+      }
+    }
+  }
+}

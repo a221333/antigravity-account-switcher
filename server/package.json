@@ -1,0 +1,14 @@
+{
+  "name": "antigravity-account-switcher-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-runtime-dependency MCP App server for switching Antigravity accounts on Windows.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "esbuild": "^0.25.0"
+  }
+}
